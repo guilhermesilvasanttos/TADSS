@@ -1,21 +1,28 @@
+package Exerc5;
 
-import java.util.ArrayList;
+public class Imprimir implements Runnable {
 
-public class Imprimir implements Runnable{
+    private final Banco banco;
 
-    private ArrayList<Short> lista;
-
-    public Imprimir(ArrayList<Short> lista){
-        this.lista = lista;
+    public Imprimir(Banco banco) {
+        this.banco = banco;
     }
 
-@Override
+    @Override
     public void run() {
-        while(!Thread.currentThread().isInterrupted()){
-            System.out.println(lista);
-            try{
-                Thread.sleep(1000);
-            }catch(InterruptedException ie){
+        while (!Thread.currentThread().isInterrupted()) {
+            try {
+                double total = banco.getSaldoTotal();
+
+                System.out.printf("Saldo total no banco: R$ %.2f%n", total);
+
+                if (Math.abs(total - 100000.0) > 0.01) {
+                    System.out.println("ERRO: saldo inconsistente!");
+                }
+
+                Thread.sleep(5000);
+
+            } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }
         }
